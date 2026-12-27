@@ -1,35 +1,45 @@
 === Number of Products per Page - Pagination Manager for WooCommerce ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, products per page, ecommerce
-Requires at least: 4.4
-Tested up to: 7.1
+Requires at least: 4.7
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.0
+Stable tag: 3.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Products per page selector for WooCommerce.
+Let shoppers choose how many products they see on a page: a products per page selector for WooCommerce.
 
 == Description ==
 
-**Number of Products per Page - Pagination Manager for WooCommerce** plugin lets you add **products per page selector** to the frontend of your WooCommerce store.
+**Number of Products per Page - Pagination Manager for WooCommerce** adds a **products per page selector** to your shop, category, tag and search pages. The shopper picks 12, 24 or 48 products, and the store remembers the choice.
+
+You also set the **default number of products per page**, without code and for any theme.
 
 ### &#9989; Main Features ###
 
-* Multiple and customizable **frontend positions** (before products, after products, custom positions, etc.).
-* Display selector anywhere on your site with the `[alg_wc_products_per_page]` **shortcode**. This is especially useful when using **visual builders**, e.g., Elementor.
-* **Template options**: template, selector class and style, before and after HTML.
-* Customizable **select options**.
-* Output selector as a **dropdown box** or as **radio buttons**.
-* Option to enable/disable **cookie**.
-* Plugin is **WPML** and **Polylang** compatible.
-* And more...
+* **Set the number of products per page**: one default number for the shop, category, tag and search pages.
+* **Your own options**: any numbers, with any titles, and "All" if you want it.
+* **Dropdown box** or **radio buttons**.
+* **Many positions**: before products, after products, next to the page numbers, or a custom position of your theme.
+* **Shortcode** `[alg_wc_products_per_page]` for any place, also in **page builders** such as Elementor, and on pages with `[products paginate="true"]`.
+* **Works with block themes** and classic themes.
+* **Remembers the choice** of the shopper (cookie and session).
+* **Only your options**: ignore other numbers in the address of a page, so nobody can load all your products at once with a link.
+* **Hide when not needed**: no selector when all products fit on one page.
+* **Choose the pages**: show the selector on some pages only.
+* **Your own text**: "Products 1 - 12 from 324", with your own HTML and classes.
+* **WPML** and **Polylang** compatible.
 
 ### &#127942; Premium Version ###
 
-[Number of Products per Page - Pagination Manager for WooCommerce Pro](https://wpfactory.com/item/products-per-page-woocommerce/) plugin version includes:
+[Number of Products per Page - Pagination Manager for WooCommerce Pro](https://wpfactory.com/item/products-per-page-woocommerce/) also has:
 
-* "Products per Page" **widget**.
+* **Phones**: own options and default number for phones, for example 8 on a phone and 24 on a computer.
+* **Categories, tags and brands**: own options and default number for each of them.
+* **No page reload**: the new number of products shows without loading the page again.
+* **Buttons or links**: show the options in a row, 12, 24, 48, in place of the dropdown.
+* "Products per Page" **widget** for the sidebar.
 
 ### &#128472; Feedback ###
 
@@ -46,11 +56,56 @@ Products per page selector for WooCommerce.
 2. Activate the plugin through the "Plugins" menu in WordPress.
 3. Start by visiting plugin settings at "WPFactory > Products per Page".
 
+== Frequently Asked Questions ==
+
+= How do I change the number of products per page in WooCommerce? =
+
+Go to "WPFactory > Products per Page" and set the "Default option". It replaces the number of your theme.
+
+= Can I put the selector in another place? =
+
+Yes. Choose other positions in the settings, or add the `[alg_wc_products_per_page]` shortcode.
+
+= Does it work with block themes? =
+
+Yes. The selector shows in the product catalog of block themes too.
+
+= Can shoppers see all products on one page? =
+
+Yes, add the option `All|-1`. In a store with many products this makes a slow page, so new stores start without it.
+
+= I updated from version 2. What changes in my store? =
+
+Your settings and your selector stay the same. The new switches are off in stores that used the plugin before, so you can turn them on when you want.
+
 == Screenshots ==
 
-1. Number of Products per Page - Pagination Manager for WooCommerce - Frontend example
+1. The selector in the shop
+2. General settings
+3. Advanced settings
 
 == Changelog ==
+
+= 3.0.0 - 27/12/2026 =
+* Fix - Security: Text from the address of a page is not run as a shortcode in the form (form method "GET").
+* Fix - A page could stop working when the cookie expiration time was empty.
+* Fix - Form: Filters with several values, and quotes, are kept in the form.
+* Fix - Form: The page number is not sent with plain permalinks.
+* Fix - Shortcode: `[alg_wc_products_per_page]` shows on pages with `[products paginate="true"]`.
+* Fix - The selector is not shown on pages where it has no effect ("Scopes" and "Apply in WooCommerce shortcodes" options).
+* Fix - Radio buttons: Every button has its own ID.
+* Fix - The current number is always in the list.
+* Fix - Cookie: Saved for the current site only. The cookie of older versions is removed.
+* Dev - "Only these options" option added.
+* Dev - "Hide when not needed" option added.
+* Dev - Advanced - "Keep the limit of shortcodes" option added.
+* Dev - Advanced - Scopes - "When Require has several pages" option added.
+* Dev - Accessibility: The selector has a name for screen readers, and a button for browsers without JavaScript.
+* Dev - New look of the settings page.
+* Dev - New stores start with the numbers of their theme.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Requires at least: 4.7.
+* Tested up to: 7.2.
 
 = 2.6.0 - 12/11/2026 =
 * Dev - Ensure the `product-page` URL parameter is not passed in the products-per-page form.
@@ -132,7 +187,7 @@ Products per page selector for WooCommerce.
 
 = 2.2.0 - 19/02/2024 =
 * Dev - PHP 8.2 compatibility - "Creation of dynamic property is deprecated" notice fixed.
-* Dev – "High-Performance Order Storage (HPOS)" compatibility.
+* Dev - "High-Performance Order Storage (HPOS)" compatibility.
 * WC tested up to: 8.6.
 * Tested up to: 6.4.
 

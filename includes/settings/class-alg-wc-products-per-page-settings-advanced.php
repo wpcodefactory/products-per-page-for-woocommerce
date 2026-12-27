@@ -2,7 +2,7 @@
 /**
  * Products per Page for WooCommerce - Advanced Section Settings
  *
- * @version 2.5.6
+ * @version 3.0.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -37,7 +37,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_Advanced' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 2.5.6
+		 * @version 3.0.0
 		 * @since   2.0.0
 		 *
 		 * @todo (desc) `alg_wc_products_per_page_scopes`: Better desc?
@@ -59,9 +59,9 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_Advanced' ) ) :
 						'<code>GET</code>',
 						'<code>alg_wc_products_per_page</code>',
 						'<code>https://example.com/?alg_wc_products_per_page=25</code>'
-					),
+					) . '. ' . __( 'Then shoppers can share or save the page, and the "Back" button works without questions.', 'products-per-page-for-woocommerce' ),
 					'id'      => 'alg_wc_products_per_page_form_method',
-					'default' => 'POST',
+					'default' => Alg_WC_Products_Per_Page_Core::get_setting_default( 'form_method' ),
 					'type'    => 'select',
 					'class'   => 'chosen_select',
 					'options' => array(
@@ -79,6 +79,19 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_Advanced' ) ) :
 					),
 					'id'       => 'alg_wc_products_per_page_wc_shortcode',
 					'default'  => 'yes',
+					'type'     => 'checkbox',
+				),
+				array(
+					'title'    => __( 'Keep the limit of shortcodes', 'products-per-page-for-woocommerce' ),
+					'desc'     => __( 'Enable', 'products-per-page-for-woocommerce' ),
+					'desc_tip' => sprintf(
+						/* Translators: %1$s: Shortcode example, %2$s: Shortcode example. */
+						__( 'A shortcode such as %1$s keeps its own number of products. With %2$s the shopper can change it. When this is off, all shortcodes show the number of this plugin.', 'products-per-page-for-woocommerce' ),
+						'<code>[products limit="4"]</code>',
+						'<code>[products limit="4" paginate="true"]</code>'
+					),
+					'id'       => 'alg_wc_products_per_page_paginated_only',
+					'default'  => Alg_WC_Products_Per_Page_Core::get_setting_default( 'paginated_only' ),
 					'type'     => 'checkbox',
 				),
 				array(
@@ -101,6 +114,17 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_Advanced' ) ) :
 					'options'  => Alg_WC_Products_Per_Page_Core::get_scope_functions(),
 				),
 				array(
+					'desc'    => __( 'When "Require" has several pages', 'products-per-page-for-woocommerce' ),
+					'id'      => 'alg_wc_products_per_page_scopes_match',
+					'default' => Alg_WC_Products_Per_Page_Core::get_setting_default( 'scopes_match' ),
+					'type'    => 'select',
+					'class'   => 'chosen_select',
+					'options' => array(
+						'any' => __( 'One of them is enough', 'products-per-page-for-woocommerce' ),
+						'all' => __( 'All must match at the same time', 'products-per-page-for-woocommerce' ),
+					),
+				),
+				array(
 					'title'    => __( 'Save in cookie', 'products-per-page-for-woocommerce' ),
 					'desc'     => __( 'Enable', 'products-per-page-for-woocommerce' ),
 					'desc_tip' => sprintf(
@@ -114,7 +138,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_Advanced' ) ) :
 				),
 				array(
 					'desc'              => __( 'Cookie expiration time', 'products-per-page-for-woocommerce' ),
-					'desc_tip'          => __( 'In seconds.', 'products-per-page-for-woocommerce' ),
+					'desc_tip'          => __( 'In seconds.', 'products-per-page-for-woocommerce' ) . ' ' . __( 'For example, 86400 is one day and 1209600 is 14 days.', 'products-per-page-for-woocommerce' ),
 					'id'                => 'alg_wc_products_per_page_cookie_sec',
 					'default'           => 1209600,
 					'type'              => 'number',

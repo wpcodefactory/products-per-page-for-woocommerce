@@ -2,21 +2,22 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Number of Products per Page - Pagination Manager for WooCommerce 2.6.0\n"
+"Project-Id-Version: Number of Products per Page - Pagination Manager for WooCommerce 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/products-per-page-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-12T09:24:17+00:00\n"
+"POT-Creation-Date: 2026-12-27T14:09:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: products-per-page-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: products-per-page-for-woocommerce.php
 #: includes/class-alg-wc-products-per-page.php:241
+#: includes/settings/class-alg-wc-settings-products-per-page.php:150
 msgid "Number of Products per Page - Pagination Manager for WooCommerce"
 msgstr ""
 
@@ -40,47 +41,63 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:257
-#: includes/class-alg-wc-products-per-page-core.php:525
-#: includes/class-alg-wc-products-per-page-core.php:595
-#: includes/pro/class-alg-wc-products-per-page-widget.php:161
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:187
+#. Translators: %dropdown%: Placeholder, do not translate.
+#: includes/class-alg-wc-products-per-page-core.php:177
+#, php-format
+msgid "Products per page %dropdown%"
+msgstr ""
+
+#: includes/class-alg-wc-products-per-page-core.php:178
+#, php-format
 msgid "Products <strong>%from% - %to%</strong> from <strong>%total%</strong>. Products on page %dropdown%"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:669
+#: includes/class-alg-wc-products-per-page-core.php:294
+msgid "Apply"
+msgstr ""
+
+#: includes/class-alg-wc-products-per-page-core.php:634
+msgid "All"
+msgstr ""
+
+#: includes/class-alg-wc-products-per-page-core.php:701
+#: includes/pro/class-alg-wc-products-per-page-pro-selector.php:83
+msgid "Products per page"
+msgstr ""
+
+#: includes/class-alg-wc-products-per-page-core.php:975
 msgid "Product category"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:670
+#: includes/class-alg-wc-products-per-page-core.php:976
 msgid "Product tag"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:671
+#: includes/class-alg-wc-products-per-page-core.php:977
 msgid "Product taxonomy"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:672
+#: includes/class-alg-wc-products-per-page-core.php:978
 msgid "Shop"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:673
+#: includes/class-alg-wc-products-per-page-core.php:979
 msgid "Archive"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:674
+#: includes/class-alg-wc-products-per-page-core.php:980
 msgid "Home"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:675
+#: includes/class-alg-wc-products-per-page-core.php:981
 msgid "Front page"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:676
+#: includes/class-alg-wc-products-per-page-core.php:982
 msgid "Single"
 msgstr ""
 
-#: includes/class-alg-wc-products-per-page-core.php:677
+#: includes/class-alg-wc-products-per-page-core.php:983
 msgid "Singular"
 msgstr ""
 
@@ -95,67 +112,221 @@ msgstr ""
 #: includes/class-alg-wc-products-per-page.php:240
 #: includes/pro/class-alg-wc-products-per-page-widget.php:38
 #: includes/settings/class-alg-wc-products-per-page-settings-general.php:75
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:146
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:156
 #: includes/settings/class-alg-wc-settings-products-per-page.php:33
 msgid "Products per Page"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:49
+msgid "Categories"
+msgstr ""
+
+#. Translators: %s: Example.
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:78
+#, php-format
+msgid "One option per line, for example %s."
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:102
+#: includes/settings/class-alg-wc-settings-products-per-page.php:369
+msgid "Phones"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:104
+msgid "Fewer products on a phone make a faster page. Tablets use the normal options."
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:105
+msgid "If your site has a page cache, turn on its separate cache for phones."
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:109
+msgid "Own options for phones"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:110
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:159
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:74
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:86
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:129
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:149
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:150
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:293
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:301
+msgid "Enable"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:116
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:285
+msgid "Phone options"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:124
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:293
+msgid "Phone default"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:125
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:278
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:294
+msgid "Leave empty to use the first option."
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:136
+msgid "Look and Speed"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:141
+msgid "Show options as"
+msgstr ""
+
+#. Translators: %s: Placeholder.
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:144
+#, php-format
+msgid "Used for the %s placeholder of the template."
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:152
+msgid "Dropdown"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:153
+msgid "Buttons in a row"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:154
+msgid "Links in a row"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:158
+#: includes/settings/class-alg-wc-settings-products-per-page.php:371
+msgid "No page reload"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:160
+msgid "Show the new number of products without loading the page again. In block themes, and when your theme does not support it, the page loads as usual."
+msgstr ""
+
+#. Translators: %s: Category name.
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:184
+#, php-format
+msgid "Category: %s"
+msgstr ""
+
+#. Translators: %s: Tag name.
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:186
+#, php-format
+msgid "Tag: %s"
+msgstr ""
+
+#. Translators: %s: Brand name.
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:188
+#, php-format
+msgid "Brand: %s"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:225
+msgid "Categories, Tags and Brands"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:227
+msgid "Give a category, tag or brand its own options. Subcategories use the rule of their parent category, unless they have their own rule."
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:231
+msgid "Number of rules"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:232
+msgid "Save changes to see the new rules."
+msgstr ""
+
+#. Translators: %d: Rule number.
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:255
+#, php-format
+msgid "Rule %d"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:260
+msgid "Use on"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:261
+msgid "Categories, tags or brands. When two rules have the same one, the first rule is used."
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:269
+msgid "Options"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:277
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:284
+msgid "Default option"
+msgstr ""
+
+#: includes/pro/class-alg-wc-products-per-page-pro-settings.php:286
+msgid "Leave empty to use the options of this rule on phones too."
 msgstr ""
 
 #: includes/pro/class-alg-wc-products-per-page-widget.php:34
 msgid "Products per page selector."
 msgstr ""
 
-#: includes/pro/class-alg-wc-products-per-page-widget.php:140
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:264
+#: includes/pro/class-alg-wc-products-per-page-widget.php:134
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:275
 msgid "Title"
 msgstr ""
 
-#: includes/pro/class-alg-wc-products-per-page-widget.php:144
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:171
+#: includes/pro/class-alg-wc-products-per-page-widget.php:138
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:176
 msgid "Template"
 msgstr ""
 
 #. Translators: %s: Placeholder list.
-#: includes/pro/class-alg-wc-products-per-page-widget.php:147
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:174
+#: includes/pro/class-alg-wc-products-per-page-widget.php:141
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:179
+#, php-format
 msgid "Available placeholders: %s."
 msgstr ""
 
-#: includes/pro/class-alg-wc-products-per-page-widget.php:166
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:192
+#: includes/pro/class-alg-wc-products-per-page-widget.php:160
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:197
 msgid "Selector class"
 msgstr ""
 
 #. Translators: %1$s: Placeholder name, %2$s: HTML tag, %3$s: Placeholder name, %4$s: HTML tag.
-#: includes/pro/class-alg-wc-products-per-page-widget.php:169
-#: includes/pro/class-alg-wc-products-per-page-widget.php:182
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:195
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:210
+#: includes/pro/class-alg-wc-products-per-page-widget.php:163
+#: includes/pro/class-alg-wc-products-per-page-widget.php:176
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:200
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:215
+#, php-format
 msgid "In case of %1$s it is applied to each %2$s tag. In case of %3$s it is applied to the %4$s tag."
 msgstr ""
 
-#: includes/pro/class-alg-wc-products-per-page-widget.php:179
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:207
+#: includes/pro/class-alg-wc-products-per-page-widget.php:173
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:212
 msgid "Selector style"
 msgstr ""
 
-#: includes/pro/class-alg-wc-products-per-page-widget.php:192
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:222
+#: includes/pro/class-alg-wc-products-per-page-widget.php:186
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:227
 msgid "Before HTML"
 msgstr ""
 
-#: includes/pro/class-alg-wc-products-per-page-widget.php:197
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:229
+#: includes/pro/class-alg-wc-products-per-page-widget.php:191
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:235
 msgid "After HTML"
 msgstr ""
 
-#: includes/pro/class-alg-wc-products-per-page-widget.php:202
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:236
+#: includes/pro/class-alg-wc-products-per-page-widget.php:196
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:242
 msgid "Radio glue"
 msgstr ""
 
 #. Translators: %s: Placeholder name.
-#: includes/pro/class-alg-wc-products-per-page-widget.php:205
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:239
+#: includes/pro/class-alg-wc-products-per-page-widget.php:199
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:245
+#, php-format
 msgid "This is used for the %s placeholder - to \"glue\" the radio buttons."
 msgstr ""
 
@@ -173,75 +344,101 @@ msgstr ""
 
 #. Translators: %1$s: Method name, %2$s: Parameter name, %3$s: URL example.
 #: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:58
+#, php-format
 msgid "%1$s method will append %2$s parameter to the URL, e.g.: %3$s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:62
+msgid "Then shoppers can share or save the page, and the \"Back\" button works without questions."
 msgstr ""
 
 #: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:73
 msgid "Apply in WooCommerce shortcodes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:74
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:105
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:125
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:141
-msgid "Enable"
-msgstr ""
-
 #. Translators: %s: Shortcode name.
 #: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:77
+#, php-format
 msgid "Apply selector in WooCommerce %s shortcode."
 msgstr ""
 
 #: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:85
+msgid "Keep the limit of shortcodes"
+msgstr ""
+
+#. Translators: %1$s: Shortcode example, %2$s: Shortcode example.
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:89
+#, php-format
+msgid "A shortcode such as %1$s keeps its own number of products. With %2$s the shopper can change it. When this is off, all shortcodes show the number of this plugin."
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:98
 msgid "Scopes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:86
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:99
 msgid "Require"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:87
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:100
 msgid "Apply selector on selected pages only. Ignored if empty."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:95
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:108
 msgid "Exclude"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:96
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:109
 msgid "Do not apply selector on selected pages."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:104
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:117
+msgid "When \"Require\" has several pages"
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:123
+msgid "One of them is enough"
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:124
+msgid "All must match at the same time"
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:128
 msgid "Save in cookie"
 msgstr ""
 
 #. Translators: %s: Cookie name.
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:108
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:132
+#, php-format
 msgid "%s cookie is used to save user's \"products per page\" selection."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:116
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:140
 msgid "Cookie expiration time"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:117
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:141
 msgid "In seconds."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:124
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:141
+msgid "For example, 86400 is one day and 1209600 is 14 days."
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:148
 msgid "Save in session"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:126
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:150
 msgid "Store selected \"products per page\" value in user session."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:133
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:157
 msgid "Force session start"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:134
+#: includes/settings/class-alg-wc-products-per-page-settings-advanced.php:158
 msgid "Force session start for the non-logged users."
 msgstr ""
 
@@ -293,88 +490,223 @@ msgstr ""
 msgid "Position(s)"
 msgstr ""
 
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:95
+msgid "Where the selector shows on the shop, category, tag and search pages."
+msgstr ""
+
+#. Translators: %s: Shortcode.
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:98
+#, php-format
+msgid "For another place, use the %s shortcode."
+msgstr ""
+
 #. Translators: %s: Position name.
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:109
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:117
+#, php-format
 msgid "Position priority: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:112
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:120
 msgid "Used to fine-tune the Position."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:124
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:120
+msgid "A smaller number shows the selector earlier, a larger number later."
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:132
 msgid "Custom position(s)"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:126
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:134
 msgid "You can list custom WordPress actions here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:127
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:135
 msgid "One per line."
 msgstr ""
 
 #. Translators: %s: Example.
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:130
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:138
+#, php-format
 msgid "If you want to set the priority for the action, use vertical bar symbol, e.g.: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:140
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:148
 msgid "Widget"
 msgstr ""
 
 #. Translators: %1$s: Widget name, %2$s: Link.
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:145
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:155
+#, php-format
 msgid "Will add \"%1$s\" widget to %2$s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:147
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:157
 msgid "Appearance > Widgets"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:166
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:171
 msgid "Template Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:255
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:228
+msgid "HTML code before the selector. Close the tags you open here in \"After HTML\"."
+msgstr ""
+
+#. Translators: %s: HTML tag.
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:250
+#, php-format
+msgid "For example, %s puts each radio button on its own line."
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:266
 msgid "Select Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:260
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:271
 msgid "Select options"
 msgstr ""
 
 #. Translators: %1$s: Format description, %2$s: Code.
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:263
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:274
+#, php-format
 msgid "Enter one option per line in %1$s format. Use %2$s for \"all products\"."
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:264
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:275
 msgid "Number"
 msgstr ""
 
-#: includes/settings/class-alg-wc-products-per-page-settings-general.php:273
-msgid "Default option"
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:277
+msgid "In a store with many products, \"all products\" makes a slow page."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-products-per-page.php:87
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:285
+msgid "Products per page until the shopper picks another number. It replaces the number of your theme."
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:292
+msgid "Only these options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:294
+msgid "Ignore any other number in the address of a page. This protects your site from links that load all products at once."
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:300
+msgid "Hide when not needed"
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-general.php:302
+msgid "Do not show the selector when all products fit on the page with the smallest option."
+msgstr ""
+
+#: includes/settings/class-alg-wc-products-per-page-settings-section.php:88
+#: includes/settings/class-alg-wc-settings-products-per-page.php:328
+msgid "Pro"
+msgstr ""
+
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-settings-products-per-page.php:154
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:159
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:160
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:164
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:302
+msgid "Other numbers on phones, for faster pages"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:303
+msgid "Other numbers for a category, tag or brand"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:304
+msgid "New products without reloading the page"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:305
+msgid "A row of buttons or links in place of the dropdown"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:306
+msgid "\"Products per Page\" widget for the sidebar"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:309
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:311
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:333
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:366
+msgid "More for your shoppers"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:367
+msgid "For example, 8 products on a phone and 24 on a computer, or 48 in a category with small items."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:369
+msgid "Own options and default number for phones."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:370
+msgid "Categories, tags and brands"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:370
+msgid "Own options and default number for each of them."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:371
+msgid "Show the new number of products without loading the page again."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:372
+msgid "Buttons or links"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:372
+msgid "Show the options in a row: 12, 24, 48."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-products-per-page.php:437
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-products-per-page.php:92
+#: includes/settings/class-alg-wc-settings-products-per-page.php:442
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-products-per-page.php:93
+#: includes/settings/class-alg-wc-settings-products-per-page.php:443
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-products-per-page.php:94
+#: includes/settings/class-alg-wc-settings-products-per-page.php:444
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-products-per-page.php:124
-#: includes/settings/class-alg-wc-settings-products-per-page.php:140
+#: includes/settings/class-alg-wc-settings-products-per-page.php:474
+#: includes/settings/class-alg-wc-settings-products-per-page.php:490
 msgid "Your settings have been reset."
 msgstr ""
 

@@ -1,0 +1,472 @@
+/**
+ * Products per Page for WooCommerce - Admin CSS
+ *
+ * Loaded on the plugin's own settings tab only.
+ *
+ * @version 3.0.0
+ * @since   3.0.0
+ *
+ * @author WPFactory
+ */
+
+.alg-wc-ppp {
+	--alg-wc-ppp-accent: var(--wp-admin-theme-color, #2271b1);
+	--alg-wc-ppp-line: #e0e0e0;
+	clear: both;
+	max-width: 1000px;
+	padding-top: 12px;
+}
+
+/* The bar at the top: as wide as the page, right under the admin bar. */
+.alg-wc-ppp-header {
+	padding: 14px 22px;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+}
+
+.alg-wc-ppp-header.has-tabs {
+	padding-bottom: 0;
+}
+
+.alg-wc-ppp-header__top {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.alg-wc-ppp-header__top img {
+	flex: none;
+	width: 40px;
+	height: 40px;
+}
+
+.alg-wc-ppp-header__name {
+	flex: 1;
+	min-width: 0;
+}
+
+.alg-wc-ppp-header__name h1 {
+	margin: 0;
+	padding: 0;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.alg-wc-ppp-header__name span {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.alg-wc-ppp-header__links {
+	display: flex;
+	flex: none;
+	gap: 20px;
+}
+
+.alg-wc-ppp-header__links a {
+	text-decoration: none;
+}
+
+.alg-wc-ppp-header__links a:hover {
+	text-decoration: underline;
+}
+
+.alg-wc-ppp-header__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 22px;
+	margin-top: 8px;
+}
+
+.alg-wc-ppp-header__tabs a {
+	margin-bottom: -1px;
+	padding: 9px 0;
+	border-bottom: 3px solid transparent;
+	color: #50575e;
+	font-size: 13px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.alg-wc-ppp-header__tabs a:hover {
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.alg-wc-ppp-header__tabs a.current {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	color: #1d2327;
+	font-weight: 600;
+}
+
+/* Cards. */
+.alg-wc-ppp-card {
+	box-sizing: border-box;
+	margin: 0 0 20px;
+	border: 1px solid var(--alg-wc-ppp-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.alg-wc-ppp-card > h2 {
+	margin: 0;
+	padding: 16px 24px;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.alg-wc-ppp-card > div[id$="-description"] {
+	margin-top: -10px;
+	padding: 0 24px 16px;
+	color: #50575e;
+}
+
+.alg-wc-ppp-card > div[id$="-description"] > p {
+	max-width: 760px;
+	margin: 0 0 6px;
+}
+
+.alg-wc-ppp-card > div[id$="-description"] pre {
+	overflow-x: auto;
+	margin: 6px 0;
+	border: 1px solid #f0f0f0;
+	border-radius: 4px;
+}
+
+.alg-wc-ppp-card > div[id$="-description"] .dashicons {
+	color: #8c8f94;
+}
+
+.alg-wc-ppp-card .form-table {
+	margin: 0;
+	table-layout: fixed; /* The same columns in every card. */
+	border-top: 1px solid var(--alg-wc-ppp-line);
+}
+
+.alg-wc-ppp-card .form-table:not(:has(tr)) {
+	display: none;
+}
+
+.alg-wc-ppp-card .form-table th {
+	width: 220px;
+	padding: 18px 16px 18px 24px;
+	font-weight: 500;
+}
+
+.alg-wc-ppp-card .form-table td.forminp {
+	padding: 14px 24px 14px 0;
+}
+
+.alg-wc-ppp-card .form-table tr + tr > * {
+	border-top: 1px solid #f0f0f0;
+}
+
+.alg-wc-ppp-card .form-table p.description {
+	margin: 6px 0 0;
+	font-size: 13px;
+}
+
+.alg-wc-ppp-card .form-table input[type="text"],
+.alg-wc-ppp-card .form-table textarea {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.alg-wc-ppp-card .form-table fieldset {
+	margin: 0;
+	padding: 0;
+}
+
+.alg-wc-ppp-card .form-table fieldset + fieldset {
+	margin-top: 4px;
+}
+
+.alg-wc-ppp-card .form-table fieldset label {
+	margin: 0 !important;
+}
+
+/* Yes or no. It is WooCommerce's own checkbox. */
+.alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]) {
+	position: relative;
+	box-sizing: border-box;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 4px 6px 4px 0;
+	border: 1px solid #757575;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	vertical-align: middle;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"])::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	float: none;
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	border-radius: 50%;
+	background: #757575;
+	transition: transform 0.15s;
+}
+
+.alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked {
+	border-color: var(--alg-wc-ppp-accent);
+	background: var(--alg-wc-ppp-accent);
+}
+
+.alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked::before {
+	background: #fff;
+	transform: translateX(16px);
+}
+
+.rtl .alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]) {
+	margin: 4px 0 4px 6px;
+}
+
+.rtl .alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"])::before {
+	right: 3px;
+	left: auto;
+}
+
+.rtl .alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked::before {
+	transform: translateX(-16px);
+}
+
+.alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--alg-wc-ppp-accent);
+	outline-offset: 2px;
+}
+
+.alg-wc-ppp td.forminp-checkbox input[type="checkbox"]:disabled {
+	opacity: 0.45;
+}
+
+/* The button that saves stays in view. */
+#mainform > p.submit {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	margin: 0;
+	padding: 12px 0;
+	background: #f0f0f1;
+	box-shadow: 0 -1px 0 #e0e0e0;
+}
+
+/* Options that are only in Pro. */
+.alg-wc-ppp-pro-badge {
+	display: inline-block;
+	margin-inline-start: 4px;
+	padding: 0 8px;
+	border-radius: 10px;
+	background: var(--alg-wc-ppp-accent);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+	vertical-align: 1px;
+}
+
+a.alg-wc-ppp-pro-badge:hover,
+a.alg-wc-ppp-pro-badge:focus {
+	color: #fff;
+}
+
+.alg-wc-ppp-card.is-pro {
+	border-color: var(--alg-wc-ppp-accent);
+}
+
+.alg-wc-ppp-pro-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 14px 24px;
+	border-radius: 7px;
+	background: #f0f6fc;
+	background: color-mix(in srgb, var(--alg-wc-ppp-accent) 7%, #fff);
+}
+
+.alg-wc-ppp-pro-head h2 {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.alg-wc-ppp-pro-head p {
+	margin: 6px 0 0;
+	color: #50575e;
+}
+
+.alg-wc-ppp-pro-head .button {
+	flex-shrink: 0;
+}
+
+/* A box next to the settings. */
+.alg-wc-ppp.has-pro-box {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
+	max-width: 1300px;
+}
+
+.alg-wc-ppp.has-pro-box > .alg-wc-ppp-main {
+	grid-row: 1;
+	grid-column: 1;
+	min-width: 0;
+}
+
+.alg-wc-ppp-pro-box {
+	position: sticky;
+	top: 52px;
+	grid-row: 1;
+	grid-column: 2;
+	padding: 20px 24px 24px;
+	border-top: 4px solid var(--alg-wc-ppp-accent);
+}
+
+.alg-wc-ppp-pro-box > h2 {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 16px;
+}
+
+.alg-wc-ppp-pro-box ul {
+	margin: 0 0 16px;
+}
+
+.alg-wc-ppp-pro-box li {
+	position: relative;
+	margin: 0 0 10px;
+	padding-inline-start: 24px;
+	line-height: 1.45;
+}
+
+.alg-wc-ppp-pro-box li::before {
+	content: "\f147";
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	color: var(--alg-wc-ppp-accent);
+	font: 20px/1 dashicons;
+}
+
+/* The help icon does not touch the field. */
+.alg-wc-ppp-card .form-table th .woocommerce-help-tip {
+	margin-inline-end: 6px;
+}
+
+/* Lists and editors use the full width of the row. */
+.alg-wc-ppp-card .form-table td.forminp-multiselect .select2-container {
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100%;
+}
+
+.alg-wc-ppp-card .form-table td.forminp-multiselect .select2-container .select2-search__field {
+	min-width: 180px !important;
+}
+
+@media screen and (max-width: 1200px) {
+
+	.alg-wc-ppp.has-pro-box {
+		display: block;
+		max-width: 1000px;
+	}
+
+	.alg-wc-ppp-pro-box {
+		position: static;
+	}
+
+	.alg-wc-ppp-pro-box ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 24px;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-wc-ppp-header {
+		padding: 12px 10px;
+	}
+
+	.alg-wc-ppp-header__top {
+		flex-wrap: wrap;
+	}
+
+	.alg-wc-ppp-header__links {
+		box-sizing: border-box;
+		flex-basis: 100%;
+		padding-inline-start: 54px;
+	}
+
+	.alg-wc-ppp-header__tabs {
+		flex-wrap: nowrap;
+		overflow: auto hidden;
+	}
+
+	.alg-wc-ppp-header__tabs a {
+		margin-bottom: 0;
+	}
+
+	.alg-wc-ppp-card > h2 {
+		padding: 14px 16px;
+	}
+
+	.alg-wc-ppp-card > div[id$="-description"] {
+		padding: 0 16px 14px;
+	}
+
+	.alg-wc-ppp-card .form-table {
+		table-layout: auto;
+	}
+
+	.alg-wc-ppp-card .form-table th {
+		width: auto;
+		padding: 14px 16px 4px;
+	}
+
+	.alg-wc-ppp-card .form-table td.forminp {
+		padding: 4px 16px 14px;
+	}
+
+	.alg-wc-ppp-card .form-table tr > td {
+		border-top: 0 !important;
+	}
+
+	.alg-wc-ppp-pro-head {
+		display: block;
+		padding: 14px 16px;
+	}
+
+	.alg-wc-ppp-pro-head .button {
+		margin-top: 10px;
+	}
+
+	.alg-wc-ppp-pro-box > h2 {
+		padding: 0;
+	}
+
+	.alg-wc-ppp-pro-box ul {
+		display: block;
+	}
+}
+
+/* The width of the lists follows the page when the window gets smaller. */
+@media screen and (max-width: 782px) {
+
+	.alg-wc-ppp .select2-container {
+		max-width: calc(100vw - 80px);
+	}
+}

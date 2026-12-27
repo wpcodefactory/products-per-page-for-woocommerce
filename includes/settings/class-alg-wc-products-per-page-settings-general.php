@@ -2,7 +2,7 @@
 /**
  * Products per Page for WooCommerce - General Section Settings
  *
- * @version 2.5.5
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -55,7 +55,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 2.5.5
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 *
 		 * @todo (desc) Split this into separate sections, e.g., "General", "Template", etc.?
@@ -91,6 +91,14 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 				),
 				array(
 					'title'   => __( 'Position(s)', 'products-per-page-for-woocommerce' ),
+					'desc'    => (
+						__( 'Where the selector shows on the shop, category, tag and search pages.', 'products-per-page-for-woocommerce' ) . ' ' .
+						sprintf(
+							/* Translators: %s: Shortcode. */
+							__( 'For another place, use the %s shortcode.', 'products-per-page-for-woocommerce' ),
+							'<code>[alg_wc_products_per_page]</code>'
+						)
+					),
 					'id'      => 'alg_products_per_page_position',
 					'default' => array( 'woocommerce_before_shop_loop' ),
 					'type'    => 'multiselect',
@@ -98,7 +106,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 					'options' => $positions,
 				),
 			);
-			$selected_positions = get_option( 'alg_products_per_page_position', array( 'woocommerce_before_shop_loop' ) );
+			$selected_positions = array_filter( (array) get_option( 'alg_products_per_page_position', array( 'woocommerce_before_shop_loop' ) ) );
 			foreach ( $selected_positions as $position ) {
 				$settings = array_merge(
 					$settings,
@@ -109,7 +117,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 								__( 'Position priority: %s', 'products-per-page-for-woocommerce' ),
 								'<em>' . ( $positions[ $position ] ?? $position ) . '</em>'
 							),
-							'desc_tip' => __( 'Used to fine-tune the Position.', 'products-per-page-for-woocommerce' ),
+							'desc_tip' => __( 'Used to fine-tune the Position.', 'products-per-page-for-woocommerce' ) . ' ' . __( 'A smaller number shows the selector earlier, a larger number later.', 'products-per-page-for-woocommerce' ),
 							'id'       => "alg_wc_products_per_page_position_priorities[{$position}]",
 							'default'  => get_option( 'alg_products_per_page_position_priority', 40 ),
 							'type'     => 'number',
@@ -138,18 +146,15 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 					),
 					array(
 						'title'             => __( 'Widget', 'products-per-page-for-woocommerce' ),
-						'desc'              => __( 'Enable', 'products-per-page-for-woocommerce' ),
-						'desc_tip'          => (
-							sprintf(
-								/* Translators: %1$s: Widget name, %2$s: Link. */
-								__( 'Will add "%1$s" widget to %2$s.', 'products-per-page-for-woocommerce' ),
-								__( 'Products per Page', 'products-per-page-for-woocommerce' ),
-								'<a href="' . admin_url( 'widgets.php' ) . '">' . __( 'Appearance > Widgets', 'products-per-page-for-woocommerce' ) . '</a>'
-							) .
-							apply_filters(
-								'alg_wc_products_per_page_settings',
-								'<br>You will need <a href="https://wpfactory.com/item/products-per-page-woocommerce/" target="_blank">Number of Products per Page - Pagination Manager for WooCommerce Pro</a> plugin to enable this option.'
-							)
+						'desc'              => (
+							__( 'Enable', 'products-per-page-for-woocommerce' ) .
+							apply_filters( 'alg_wc_products_per_page_settings', ' ' . $this->get_pro_badge_html() )
+						),
+						'desc_tip'          => sprintf(
+							/* Translators: %1$s: Widget name, %2$s: Link. */
+							__( 'Will add "%1$s" widget to %2$s.', 'products-per-page-for-woocommerce' ),
+							__( 'Products per Page', 'products-per-page-for-woocommerce' ),
+							'<a href="' . admin_url( 'widgets.php' ) . '">' . __( 'Appearance > Widgets', 'products-per-page-for-woocommerce' ) . '</a>'
 						),
 						'id'                => 'alg_wc_products_per_page_widget_enabled',
 						'default'           => 'no',
@@ -175,18 +180,18 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 							'<code>' . implode(
 								'</code>, <code>',
 								array(
-								'%from%',
-								'%to%',
-								'%total%',
-								'%dropdown%',
-								'%radio%',
+									'%from%',
+									'%to%',
+									'%total%',
+									'%dropdown%',
+									'%radio%',
 								)
 							) . '</code>'
 						),
 						'id'      => 'alg_products_per_page_text',
-						'default' => __( 'Products <strong>%from% - %to%</strong> from <strong>%total%</strong>. Products on page %dropdown%', 'products-per-page-for-woocommerce' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText, WordPress.WP.I18n.MissingTranslatorsComment
-					'type'        => 'textarea',
-					'css'         => 'width:100%;',
+						'default' => Alg_WC_Products_Per_Page_Core::get_setting_default( 'template' ),
+						'type'    => 'textarea',
+						'css'     => 'width:100%;',
 					),
 					array(
 						'title'   => __( 'Selector class', 'products-per-page-for-woocommerce' ),
@@ -220,6 +225,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 					),
 					array(
 						'title'   => __( 'Before HTML', 'products-per-page-for-woocommerce' ),
+						'desc'    => __( 'HTML code before the selector. Close the tags you open here in "After HTML".', 'products-per-page-for-woocommerce' ),
 						'id'      => 'alg_wc_products_per_page_before_html',
 						'default' => '<div class="clearfix"></div><div>',
 						'type'    => 'textarea',
@@ -238,6 +244,11 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 							/* Translators: %s: Placeholder name. */
 							__( 'This is used for the %s placeholder - to "glue" the radio buttons.', 'products-per-page-for-woocommerce' ),
 							'<code>%radio%</code>'
+						) . ' ' .
+						sprintf(
+							/* Translators: %s: HTML tag. */
+							__( 'For example, %s puts each radio button on its own line.', 'products-per-page-for-woocommerce' ),
+							'<code>' . esc_html( '<br>' ) . '</code>'
 						),
 						'id'                  => 'alg_wc_products_per_page_radio_glue',
 						'default'             => ' ',
@@ -263,18 +274,35 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Settings_General' ) ) :
 							__( 'Enter one option per line in %1$s format. Use %2$s for "all products".', 'products-per-page-for-woocommerce' ),
 							'<code>' . __( 'Title', 'products-per-page-for-woocommerce' ) . '|' . __( 'Number', 'products-per-page-for-woocommerce' ) . '</code>',
 							'<code>-1</code>'
-						),
+						) . ' ' . __( 'In a store with many products, "all products" makes a slow page.', 'products-per-page-for-woocommerce' ),
 						'id'      => 'alg_products_per_page_select_options',
-						'default' => implode( PHP_EOL, array( '10|10', '25|25', '50|50', '100|100', 'All|-1' ) ),
+						'default' => Alg_WC_Products_Per_Page_Core::get_setting_default( 'select_options' ),
 						'type'    => 'textarea',
 						'css'     => 'height:200px;',
 					),
 					array(
 						'title'             => __( 'Default option', 'products-per-page-for-woocommerce' ),
+						'desc'              => __( 'Products per page until the shopper picks another number. It replaces the number of your theme.', 'products-per-page-for-woocommerce' ),
 						'id'                => 'alg_products_per_page_default',
-						'default'           => 10,
+						'default'           => Alg_WC_Products_Per_Page_Core::get_setting_default( 'number' ),
 						'type'              => 'number',
 						'custom_attributes' => array( 'min' => -1 ),
+					),
+					array(
+						'title'    => __( 'Only these options', 'products-per-page-for-woocommerce' ),
+						'desc'     => __( 'Enable', 'products-per-page-for-woocommerce' ),
+						'desc_tip' => __( 'Ignore any other number in the address of a page. This protects your site from links that load all products at once.', 'products-per-page-for-woocommerce' ),
+						'id'       => 'alg_wc_products_per_page_listed_only',
+						'default'  => Alg_WC_Products_Per_Page_Core::get_setting_default( 'listed_only' ),
+						'type'     => 'checkbox',
+					),
+					array(
+						'title'    => __( 'Hide when not needed', 'products-per-page-for-woocommerce' ),
+						'desc'     => __( 'Enable', 'products-per-page-for-woocommerce' ),
+						'desc_tip' => __( 'Do not show the selector when all products fit on the page with the smallest option.', 'products-per-page-for-woocommerce' ),
+						'id'       => 'alg_wc_products_per_page_hide_small',
+						'default'  => Alg_WC_Products_Per_Page_Core::get_setting_default( 'hide_small' ),
+						'type'     => 'checkbox',
 					),
 					array(
 						'type' => 'sectionend',

@@ -2,7 +2,7 @@
 /**
  * Products per Page for WooCommerce - Main Class
  *
- * @version 2.6.0
+ * @version 3.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -265,10 +265,20 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page' ) ) :
 		/**
 		 * Version updated.
 		 *
-		 * @version 1.2.0
+		 * @version 3.0.0
 		 * @since   1.2.0
 		 */
 		public function version_updated() {
+			// New stores get the recommended defaults. Stores with older settings keep the old ones.
+			if (
+				'' === get_option( 'alg_products_per_page_version', '' ) &&
+				'' === get_option( 'alg_wc_products_per_page_first_version', '' ) &&
+				false === get_option( 'alg_products_per_page_default' ) &&
+				false === get_option( 'alg_wc_products_per_page_enabled' )
+			) {
+				update_option( 'alg_wc_products_per_page_first_version', $this->version );
+			}
+
 			update_option( 'alg_products_per_page_version', $this->version );
 		}
 
