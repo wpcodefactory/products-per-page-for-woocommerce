@@ -3,7 +3,7 @@
  * Plugin Name: Number of Products per Page - Pagination Manager for WooCommerce
  * Plugin URI: https://wpfactory.com/item/products-per-page-woocommerce/
  * Description: Products per page selector for WooCommerce.
- * Version: 3.0.0
+ * Version: 3.0.1
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires at least: 4.7
@@ -49,7 +49,7 @@ if ( 'products-per-page-for-woocommerce.php' === basename( __FILE__ ) ) {
 /**
  * Plugin version.
  */
-defined( 'ALG_WC_PRODUCTS_PER_PAGE_VERSION' ) || define( 'ALG_WC_PRODUCTS_PER_PAGE_VERSION', '3.0.0' );
+defined( 'ALG_WC_PRODUCTS_PER_PAGE_VERSION' ) || define( 'ALG_WC_PRODUCTS_PER_PAGE_VERSION', '3.0.1' );
 
 /**
  * Plugin file.

@@ -4,7 +4,7 @@ Tags: woocommerce, products per page, ecommerce
 Requires at least: 4.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,10 @@ Your settings and your selector stay the same. The new switches are off in store
 3. Advanced settings
 
 == Changelog ==
+
+= 3.0.1 - 28/12/2026 =
+* Fix - Picking a number does not add a product to the cart again (form method "GET").
+* Fix - Security: HTML in the attributes of the `[alg_wc_products_per_page]` shortcode is cleaned (WordPress before 7.1.5).
 
 = 3.0.0 - 27/12/2026 =
 * Fix - Security: Text from the address of a page is not run as a shortcode in the form (form method "GET").

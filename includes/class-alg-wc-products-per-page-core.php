@@ -2,7 +2,7 @@
 /**
  * Products per Page for WooCommerce - Core Class
  *
- * @version 3.0.0
+ * @version 3.0.1
  * @since   1.0.0
  *
  * @author WPFactory
@@ -387,7 +387,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Core' ) ) :
 		/**
 		 * Form shortcode.
 		 *
-		 * @version 3.0.0
+		 * @version 3.0.1
 		 * @since   1.5.0
 		 *
 		 * @param array  $atts    Shortcode attributes.
@@ -407,11 +407,18 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Core' ) ) :
 				'radio_glue'   => get_option( 'alg_wc_products_per_page_radio_glue', ' ' ),
 			);
 
+			$html_atts = array_intersect( array( 'template', 'before_html', 'after_html', 'radio_glue' ), array_keys( (array) $atts ) );
+
 			$atts = shortcode_atts( $default_atts, $atts, 'alg_wc_ppp_form' );
 
 			$atts['template']    = str_replace( array( '{', '}' ), array( '[', ']' ), $atts['template'] );
 			$atts['before_html'] = str_replace( array( '{', '}' ), array( '[', ']' ), $atts['before_html'] );
 			$atts['after_html']  = str_replace( array( '{', '}' ), array( '[', ']' ), $atts['after_html'] );
+
+			// Text from the post. WordPress before 7.1.5 can turn it into HTML after the post is saved.
+			foreach ( $html_atts as $key ) {
+				$atts[ $key ] = wp_kses_post( $atts[ $key ] );
+			}
 
 			if ( '' !== $content ) {
 				$atts['template'] = $content;
@@ -707,7 +714,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Core' ) ) :
 		/**
 		 * Get hidden fields.
 		 *
-		 * @version 3.0.0
+		 * @version 3.0.1
 		 * @since   2.0.0
 		 *
 		 * @param string $form_method Form method.
@@ -720,7 +727,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Core' ) ) :
 			$fields = '';
 			if ( 'GET' === $form_method && ! empty( $_GET ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				foreach ( wp_unslash( $_GET ) as $name => $value ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized and escaped in `get_hidden_field()`.
-					if ( ! in_array( $name, array( 'alg_wc_products_per_page', 'product-page', 'paged' ), true ) ) {
+					if ( ! in_array( $name, array( 'alg_wc_products_per_page', 'product-page', 'paged', 'add-to-cart' ), true ) ) {
 						$fields .= $this->get_hidden_field( $name, $value );
 					}
 				}
@@ -753,7 +760,7 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Core' ) ) :
 		/**
 		 * Get products per page form.
 		 *
-		 * @version 3.0.0
+		 * @version 3.0.1
 		 * @since   1.5.0
 		 *
 		 * @param array $args Form arguments.
@@ -871,7 +878,8 @@ if ( ! class_exists( 'Alg_WC_Products_Per_Page_Core' ) ) :
 			}
 
 			// The address of the page is added after the shortcodes, so text from the address never runs as a shortcode.
-			$action = remove_query_arg( 'product-page', get_pagenum_link( 1, false ) );
+			// Without `add-to-cart`, or the product would be added to the cart again.
+			$action = remove_query_arg( array( 'product-page', 'add-to-cart' ), get_pagenum_link( 1, false ) );
 			return str_replace(
 				array( '{alg_wc_ppp_form_start}', '{alg_wc_ppp_form_end}' ),
 				array(
